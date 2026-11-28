@@ -157,30 +157,6 @@ export default defineNuxtModule<PowerSyncNuxtModuleOptions>({
       }
     });
 
-    // Make assets available to runtime files via Vite resolve alias
-    // Configure Vite to resolve ./assets/* imports from the layout to the module's assets directory
-    // This allows: import iconUrl from './assets/powersync-icon.svg?url'
-    const assetsDir = resolver.resolve('./runtime/assets');
-
-    nuxt.options.vite = nuxt.options.vite || {};
-    nuxt.options.vite.resolve = nuxt.options.vite.resolve || {};
-
-    const existingAlias = nuxt.options.vite.resolve.alias || [];
-    const aliasArray = Array.isArray(existingAlias)
-      ? [...existingAlias]
-      : Object.entries(existingAlias).map(([find, replacement]) => ({
-          find,
-          replacement: replacement as string
-        }));
-
-    // Add alias for assets directory - matches ./assets/* pattern from layout files
-    aliasArray.push({
-      find: /^\.\/assets\/(.+)$/,
-      replacement: `${assetsDir}/$1`
-    });
-
-    nuxt.options.vite.resolve.alias = aliasArray;
-
     // Serve the tab icon for Nuxt DevTools at /assets/powersync-icon.svg (dev-server middleware only).
     const assetPath = resolver.resolve('./runtime/assets/powersync-icon.svg');
     addVitePlugin({
